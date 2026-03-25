@@ -2,13 +2,14 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>贪吃蛇游戏</title>
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
         }
         
         body {
@@ -19,38 +20,39 @@
             align-items: center;
             justify-content: center;
             min-height: 100vh;
-            padding: 20px;
+            padding: 10px;
+            overflow-x: hidden;
         }
         
         .game-container {
             text-align: center;
             background-color: rgba(255, 255, 255, 0.95);
-            padding: 30px;
+            padding: 20px;
             border-radius: 20px;
             box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
             max-width: 100%;
         }
         
         h1 {
-            margin-bottom: 20px;
+            margin-bottom: 15px;
             color: #333;
-            font-size: 2.5em;
+            font-size: 2em;
             text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
         }
         
         .game-info {
             display: flex;
             justify-content: space-between;
-            width: 400px;
-            margin-bottom: 20px;
-            font-size: 18px;
+            width: 100%;
+            max-width: 400px;
+            margin: 0 auto 15px;
+            font-size: 16px;
             font-weight: bold;
-            max-width: 100%;
         }
         
         .info-item {
             background-color: #f8f9fa;
-            padding: 10px 20px;
+            padding: 8px 16px;
             border-radius: 10px;
             box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
         }
@@ -65,61 +67,61 @@
         
         #game-board {
             display: grid;
-            grid-template-columns: repeat(20, 20px);
-            grid-template-rows: repeat(20, 20px);
+            grid-template-columns: repeat(20, 1fr);
+            grid-template-rows: repeat(20, 1fr);
             gap: 1px;
             background-color: #333;
             border: 3px solid #333;
             border-radius: 5px;
-            margin: 0 auto 20px;
-            width: 423px;
-            height: 423px;
+            margin: 0 auto 15px;
+            width: min(90vw, 400px);
+            height: min(90vw, 400px);
+            max-width: 400px;
+            max-height: 400px;
             box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
         }
         
         .cell {
-            width: 20px;
-            height: 20px;
+            width: 100%;
+            height: 100%;
             background-color: #fff;
-            border-radius: 2px;
-            transition: background-color 0.1s ease;
+            border-radius: 1px;
         }
         
         .snake {
             background-color: #4CAF50;
-            border-radius: 3px;
-            box-shadow: 0 0 5px rgba(76, 175, 80, 0.5);
+            border-radius: 2px;
+            box-shadow: 0 0 3px rgba(76, 175, 80, 0.5);
         }
         
         .snake-head {
             background-color: #388E3C;
-            box-shadow: 0 0 8px rgba(56, 142, 60, 0.7);
+            box-shadow: 0 0 5px rgba(56, 142, 60, 0.7);
         }
         
         .food {
             background-color: #f44336;
             border-radius: 50%;
-            box-shadow: 0 0 8px rgba(244, 67, 54, 0.6);
+            box-shadow: 0 0 5px rgba(244, 67, 54, 0.6);
             animation: pulse 1s ease-in-out infinite;
         }
         
         @keyframes pulse {
-            0%, 100% { transform: scale(1); }
+            0%, 100% { transform: scale(0.9); }
             50% { transform: scale(1.1); }
         }
         
         .controls {
-            margin-top: 20px;
+            margin-top: 15px;
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 10px;
+            gap: 8px;
         }
         
         button {
-            padding: 12px 24px;
-            font-size: 16px;
-            margin: 0 5px;
+            padding: 10px 20px;
+            font-size: 14px;
             border: none;
             border-radius: 8px;
             cursor: pointer;
@@ -128,6 +130,7 @@
             transition: all 0.3s ease;
             font-weight: bold;
             box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            touch-action: manipulation;
         }
         
         button:hover {
@@ -148,48 +151,50 @@
         }
         
         .speed-control {
-            margin-top: 15px;
+            margin-top: 10px;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 10px;
+            flex-wrap: wrap;
         }
         
         .speed-control label {
             font-weight: bold;
             color: #333;
+            font-size: 14px;
         }
         
         .speed-control input {
-            width: 150px;
+            width: 120px;
             cursor: pointer;
         }
         
         .instructions {
-            margin-top: 20px;
-            padding: 15px;
+            margin-top: 15px;
+            padding: 12px;
             background-color: #f8f9fa;
             border-radius: 10px;
-            font-size: 14px;
+            font-size: 13px;
             color: #555;
             text-align: left;
-            max-width: 400px;
-            margin-left: auto;
-            margin-right: auto;
+            max-width: 100%;
         }
         
         .instructions h3 {
-            margin-bottom: 10px;
+            margin-bottom: 8px;
             color: #333;
+            font-size: 14px;
         }
         
         .instructions ul {
             list-style-position: inside;
-            padding-left: 10px;
+            padding-left: 5px;
+            margin: 0;
         }
         
         .instructions li {
-            margin: 5px 0;
+            margin: 4px 0;
         }
         
         .game-over-modal {
@@ -211,29 +216,30 @@
         
         .modal-content {
             background-color: #fff;
-            padding: 40px;
+            padding: 30px;
             border-radius: 20px;
             text-align: center;
             box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
             max-width: 90%;
+            width: 300px;
         }
         
         .modal-content h2 {
             color: #f44336;
-            margin-bottom: 20px;
-            font-size: 2em;
+            margin-bottom: 15px;
+            font-size: 1.8em;
         }
         
         .modal-content p {
-            font-size: 1.2em;
+            font-size: 1.1em;
             margin-bottom: 20px;
             color: #333;
         }
         
         .modal-content button {
             background-color: #4CAF50;
-            font-size: 18px;
-            padding: 15px 30px;
+            font-size: 16px;
+            padding: 12px 24px;
         }
         
         .modal-content button:hover {
@@ -242,26 +248,29 @@
         
         .touch-controls {
             display: none;
-            margin-top: 20px;
-            grid-template-columns: repeat(3, 60px);
-            grid-template-rows: repeat(3, 60px);
+            margin-top: 15px;
+            grid-template-columns: repeat(3, 70px);
+            grid-template-rows: repeat(3, 70px);
             gap: 5px;
             justify-content: center;
         }
         
         .touch-btn {
-            width: 60px;
-            height: 60px;
+            width: 70px;
+            height: 70px;
             background-color: #333;
             border: none;
-            border-radius: 10px;
+            border-radius: 12px;
             color: #fff;
-            font-size: 24px;
+            font-size: 28px;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
             box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            touch-action: manipulation;
+            user-select: none;
+            -webkit-user-select: none;
         }
         
         .touch-btn:active {
@@ -275,38 +284,37 @@
         .touch-btn.right { grid-column: 3; grid-row: 2; }
         
         @media (max-width: 480px) {
+            body {
+                padding: 5px;
+            }
+            
             .game-container {
-                padding: 20px 10px;
+                padding: 15px 10px;
+                border-radius: 15px;
             }
             
             h1 {
-                font-size: 1.8em;
+                font-size: 1.5em;
+                margin-bottom: 10px;
             }
             
             #game-board {
-                grid-template-columns: repeat(15, 18px);
-                grid-template-rows: repeat(15, 18px);
-                width: 293px;
-                height: 293px;
-            }
-            
-            .cell {
-                width: 18px;
-                height: 18px;
+                width: min(95vw, 350px);
+                height: min(95vw, 350px);
             }
             
             .game-info {
-                width: 100%;
-                font-size: 16px;
+                font-size: 14px;
+                margin-bottom: 10px;
             }
             
             .info-item {
-                padding: 8px 12px;
+                padding: 6px 12px;
             }
             
             button {
-                padding: 10px 16px;
-                font-size: 14px;
+                padding: 8px 14px;
+                font-size: 13px;
             }
             
             .touch-controls {
@@ -316,6 +324,15 @@
             .instructions {
                 font-size: 12px;
                 padding: 10px;
+                margin-top: 10px;
+            }
+            
+            .speed-control {
+                margin-top: 8px;
+            }
+            
+            .speed-control label {
+                font-size: 13px;
             }
         }
     </style>
@@ -339,10 +356,10 @@
             <span id="speed-value">5</span>
         </div>
         <div class="touch-controls">
-            <button class="touch-btn up" data-direction="up">↑</button>
-            <button class="touch-btn left" data-direction="left">←</button>
-            <button class="touch-btn down" data-direction="down">↓</button>
-            <button class="touch-btn right" data-direction="right">→</button>
+            <button class="touch-btn up" data-direction="up">&#8593;</button>
+            <button class="touch-btn left" data-direction="left">&#8592;</button>
+            <button class="touch-btn down" data-direction="down">&#8595;</button>
+            <button class="touch-btn right" data-direction="right">&#8594;</button>
         </div>
         <div class="instructions">
             <h3>游戏说明</h3>
@@ -591,7 +608,9 @@
         }
         
         function changeDirection(newDir) {
-            if (!isGameStarted || isPaused || isDirectionUpdating) return;
+            // 修复：移除 !isGameStarted 检查，允许在游戏开始前设置方向
+            // 但游戏未开始时，方向会在游戏开始后生效
+            if (isPaused || isDirectionUpdating) return;
             
             const oppositeDirections = {
                 'up': 'down',
@@ -619,6 +638,7 @@
         }
         
         function setupEventListeners() {
+            // 键盘事件
             document.addEventListener('keydown', (e) => {
                 switch (e.key) {
                     case 'ArrowUp':
@@ -644,6 +664,7 @@
                 }
             });
             
+            // 按钮事件
             startBtn.addEventListener('click', startGame);
             pauseBtn.addEventListener('click', pauseGame);
             resetBtn.addEventListener('click', () => {
@@ -661,18 +682,49 @@
                 resetGame();
             });
             
+            // 触摸控制 - 修复：只使用 touchstart 事件，避免与 click 冲突
             touchBtns.forEach(btn => {
                 btn.addEventListener('touchstart', (e) => {
                     e.preventDefault();
+                    e.stopPropagation();
                     const dir = btn.dataset.direction;
                     changeDirection(dir);
-                });
+                    // 如果游戏未开始，点击方向按钮自动开始游戏
+                    if (!isGameStarted) {
+                        startGame();
+                    }
+                }, { passive: false });
                 
+                // 为非触摸设备保留 click 事件
                 btn.addEventListener('click', (e) => {
+                    // 如果是触摸设备，忽略 click 事件
+                    if (e.sourceCapabilities && e.sourceCapabilities.firesTouchEvents) {
+                        return;
+                    }
                     const dir = btn.dataset.direction;
                     changeDirection(dir);
+                    if (!isGameStarted) {
+                        startGame();
+                    }
                 });
             });
+            
+            // 防止页面滚动和缩放
+            document.addEventListener('touchmove', (e) => {
+                if (e.target.closest('.touch-controls') || e.target.closest('#game-board')) {
+                    e.preventDefault();
+                }
+            }, { passive: false });
+            
+            // 双击缩放防护
+            let lastTouchEnd = 0;
+            document.addEventListener('touchend', (e) => {
+                const now = Date.now();
+                if (now - lastTouchEnd <= 300) {
+                    e.preventDefault();
+                }
+                lastTouchEnd = now;
+            }, { passive: false });
             
             gameOverModal.addEventListener('click', (e) => {
                 if (e.target === gameOverModal) {
